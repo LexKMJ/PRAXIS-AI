@@ -839,7 +839,8 @@ def terminar_leccion():
     return jsonify(vista_progreso(p))
 
 
-IMAGENES = {"praxis.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"}
+IMAGENES = {"praxis.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+            "expo-1.webp", "expo-2.webp", "expo-3.webp"}
 BASE = Path(__file__).parent
 
 @app.route("/<nombre>")
@@ -849,7 +850,7 @@ def imagen_suelta(nombre):
     carpeta = BASE if (BASE / nombre).exists() else BASE / "static"
     if not (carpeta / nombre).exists():
         return jsonify(error="No encontrado."), 404
-    resp = send_from_directory(carpeta, nombre, mimetype="image/png")
+    resp = send_from_directory(carpeta, nombre, mimetype="image/webp" if nombre.endswith(".webp") else "image/png")
     resp.headers["Cache-Control"] = "public, max-age=86400"
     return resp
 
