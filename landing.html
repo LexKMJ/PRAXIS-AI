@@ -133,6 +133,30 @@
   .paso h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
   .paso p { margin: 0; color: var(--muted); }
 
+  .expo { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: clamp(520px, 62vw, 700px); }
+  .expo-foto { position: relative; display: block; overflow: hidden; border-radius: 28px; border: 1px solid var(--borde); background: var(--panel); cursor: zoom-in;
+               box-shadow: 0 24px 60px -24px rgba(79, 70, 229, 0.55); transition: opacity 0.6s ease, transform 0.6s ease, rotate 0.35s ease, scale 0.35s ease, border-color 0.25s ease; }
+  .expo-foto.grande { grid-row: span 2; rotate: -0.8deg; }
+  .expo-foto.b { rotate: 1deg; }
+  .expo-foto.c { rotate: -0.6deg; }
+  .expo-foto.vista:hover { rotate: 0deg; scale: 1.015; border-color: var(--accent); }
+  .expo-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .expo-foto:hover img { transform: scale(1.04); }
+  .expo-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(14, 13, 23, 0.88)); pointer-events: none; }
+  .expo-foto figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 18px 22px 20px; font-family: var(--mano); font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1; color: #fff; }
+  .expo-foto.grande figcaption { font-size: clamp(26px, 2.8vw, 36px); }
+  .expo-foto figcaption small { display: block; margin-top: 4px; font-family: var(--sans); font-weight: 400; font-size: 14px; color: #d4d3e6; }
+  .sello { position: absolute; top: 18px; left: 18px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: #0b0b0c; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .sello::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0b0b0c; animation: parpadeo 1.2s steps(1) infinite; }
+  .visor { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; }
+  .visor::backdrop { background: rgba(8, 7, 14, 0.88); backdrop-filter: blur(6px); }
+  .visor img { display: block; max-width: 96vw; max-height: 88vh; border-radius: 18px; }
+  .visor button { position: absolute; top: -14px; right: -6px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; background: #fff; color: #0b0b0c; font-size: 22px; line-height: 1; }
+  @media (max-width: 960px) {
+    .expo { grid-template-columns: 1fr; grid-template-rows: none; height: auto; }
+    .expo-foto, .expo-foto.grande { grid-row: auto; aspect-ratio: 4 / 3; rotate: 0deg; }
+  }
+
   .quienes-texto { max-width: 70ch; }
   .quienes-texto p { margin: 0 0 18px; color: #d4d3e6; font-size: 19px; line-height: 1.65; }
   .quienes-texto p:last-child { margin-bottom: 0; }
@@ -382,6 +406,27 @@
     </div>
   </section>
 
+  <section class="seccion" id="expo">
+    <p class="mano reveal">praxis en vivo</p>
+    <h2 class="reveal">Así lo <em>presentamos</em></h2>
+    <p class="intro reveal">Praxis fuera de la pantalla: lo mostramos a personas reales y resolvemos dudas en vivo, juntos.</p>
+    <div class="expo">
+      <a class="expo-foto grande reveal" style="--d:0s" href="/expo-1.webp">
+        <img src="/expo-1.webp" alt="Un integrante del equipo explicando Praxis en una pantalla a un visitante durante una exposición" loading="lazy" width="1600" height="1066" style="object-position: 62% 50%">
+        <span class="sello">En vivo</span>
+        <figcaption>Explicándolo cara a cara<small>Praxis en una exposición de proyectos</small></figcaption>
+      </a>
+      <a class="expo-foto b reveal" style="--d:.12s" href="/expo-2.webp">
+        <img src="/expo-2.webp" alt="Un integrante del equipo señala el cartel del proyecto mientras dos visitantes miran la pantalla de Praxis" loading="lazy" width="1600" height="1066" style="object-position: 60% 40%">
+        <figcaption>Enseñando cómo funciona</figcaption>
+      </a>
+      <a class="expo-foto c reveal" style="--d:.24s" href="/expo-3.webp">
+        <img src="/expo-3.webp" alt="Pantalla grande mostrando el chat de Praxis con un problema de álgebra junto a un integrante del equipo" loading="lazy" width="1600" height="1066" style="object-position: 40% 40%">
+        <figcaption>Resolviendo en pantalla grande</figcaption>
+      </a>
+    </div>
+  </section>
+
   <section class="seccion" id="quienes">
     <p class="mano reveal">el equipo</p>
     <h2 class="reveal">¿Quiénes <em>somos</em>?</h2>
@@ -422,6 +467,8 @@
   </section>
 </main>
 
+<dialog class="visor" id="visor" aria-label="Foto ampliada"><button type="button" id="visor-cerrar" aria-label="Cerrar">×</button><img alt="" id="visor-img"></dialog>
+
 <footer>Praxis puede equivocarse. Verifica la información importante.</footer>
 
 <button id="auto" class="auto" type="button" hidden aria-pressed="true" aria-label="Pausar el recorrido automático" title="Recorrido automático: cambia de sección cada 20 segundos">
@@ -453,6 +500,18 @@
       entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("vista"); io.unobserve(e.target); } });
     }, { threshold: 0.15 });
     reveals.forEach((el) => io.observe(el));
+  }
+
+  const visor = document.getElementById("visor");
+  if (visor && visor.showModal) {
+    document.querySelectorAll(".expo-foto").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const im = a.querySelector("img");
+      document.getElementById("visor-img").src = a.getAttribute("href");
+      document.getElementById("visor-img").alt = im.alt;
+      visor.showModal();
+    }));
+    visor.addEventListener("click", () => visor.close());
   }
 
   const PARTES = [["Hola, soy ", false], ["Praxis", true], [". Una asistente hecha por estudiantes, para estudiantes.", false]];
